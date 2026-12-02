@@ -1,0 +1,50 @@
+/* Efektler ayar sayfası: solda efekt kartları, sağda canlı önizleme (ortak ayar-sayfasi.css üstüne). */
+
+.erinay-ef-ayar .erinay-ge-bolum h2 { display: flex; align-items: center; gap: 6px; }
+.erinay-ef-ayar .erinay-ge-bolum h2 .dashicons { color: #8c8f94; }
+.erinay-ef-ayar .description { display: block; margin-top: 6px; }
+
+.ef-kart { border: 1px solid #e3e3e6; border-radius: 10px; margin: 0 0 8px; background: #fff; transition: border-color .15s; }
+.ef-kart:has(.ef-ac:checked) { border-color: #c3c4c7; }
+.ef-kart-bas { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.ef-anahtar { flex: 1; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; min-width: 0; }
+.ef-anahtar input { position: absolute; opacity: 0; pointer-events: none; }
+.ef-anahtar-gorsel { flex: none; position: relative; width: 36px; height: 20px; margin-top: 1px; border-radius: 10px; background: #c3c4c7; transition: background .15s; }
+.ef-anahtar-gorsel::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .15s; }
+.ef-anahtar input:checked + .ef-anahtar-gorsel { background: #111; }
+.ef-anahtar input:checked + .ef-anahtar-gorsel::after { left: 19px; }
+.ef-anahtar input:focus-visible + .ef-anahtar-gorsel { outline: 2px solid #2271b1; outline-offset: 2px; }
+.ef-kart-yazi { min-width: 0; }
+.ef-kart-yazi strong { display: block; font-size: 13px; }
+.ef-kart-yazi > span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: #646970; }
+.ef-dene { flex: none; }
+
+.ef-secenek { display: none; padding: 0 12px 10px 60px; }
+.ef-kart:has(.ef-ac:checked) .ef-secenek { display: block; }
+.ef-secenek p { margin: 6px 0 8px; }
+.ef-secenek .erinay-ge-etiket { font-size: 12px; margin-bottom: 4px; }
+.ef-satir-ici { display: inline-block; margin: 0 0 0 12px; }
+.ef-radyolar { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ef-radyolar label { white-space: nowrap; }
+.ef-alt-kart { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ef-alt-kart label { display: inline-flex; align-items: flex-start; gap: 6px; }
+.ef-alt-kart label input { flex: none; margin-top: 2px; }
+
+.ef-sinif { display: inline-flex; align-items: center; gap: 2px; margin: 0 2px; padding: 0; border: 0; background: none; cursor: pointer; vertical-align: baseline; }
+.ef-sinif code { font-size: 11px; padding: 1px 5px; border-radius: 4px; }
+.ef-sinif .dashicons { font-size: 14px; width: 14px; height: 14px; color: #8c8f94; }
+.ef-sinif:hover .dashicons, .ef-sinif.is-kopyalandi .dashicons { color: #12805c; }
+
+.ef-ust-not { margin: -6px 0 12px !important; }
+.ef-kutlama-tur { align-items: center; }
+.ef-kutlama-tur .ef-dene { margin-right: 14px; }
+.ef-renk { margin: 4px 0 12px; padding: 10px 12px; border: 1px dashed #dcdcde; border-radius: 10px; }
+.ef-bugun { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: #f6f7f7; }
+
+.ef-zorla-bilgi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #fcf3e1; color: #6b4a00; }
+.ef-zorla-bilgi[hidden] { display: none; }
+
+@media (max-width: 782px) {
+	.ef-secenek { padding-left: 12px; }
+	.ef-satir-ici { display: block; margin: 8px 0 4px; }
+}

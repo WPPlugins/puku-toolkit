@@ -1,0 +1,4 @@
+﻿qr-code-styling 1.5.0 (https://github.com/kozakdenys/qr-code-styling)
+MIT License - Copyright (c) 2021 Denys Kozak
+Kaynak: cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js
+SHA256: 9FFC5C7BCA10422CB337C6C8D053F89EF7AD7CAD8231C5B03891400C77179254 (2026-11-14 indirildi, dis istek yok)

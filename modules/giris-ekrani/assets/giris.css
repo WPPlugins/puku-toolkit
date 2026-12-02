@@ -1,0 +1,300 @@
+/* Erinay giriş ekranı. Değişkenler modül tarafından satır içi verilir:
+   --er-renk, --er-renk-yazi, --er-arka, --er-logo, --er-baslik */
+
+/* ---------- İmza (bütün şablonlarda, varsayılan dahil) ---------- */
+.erinay-imza { text-align: center; font-size: 12px; color: #646970; margin: 20px 0 24px; }
+.erinay-imza a { color: inherit; text-decoration: none; font-weight: 600; }
+.erinay-imza a:hover, .erinay-imza a:focus { text-decoration: underline; }
+
+/* ---------- Ortak: Erinay şablonlarından biri seçiliyse ---------- */
+body.erinay-giris[class*="erinay-s-"] {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body.erinay-giris[class*="erinay-s-"] #login { width: 340px; max-width: calc(100% - 32px); padding: 24px 0 8px; margin: 0 auto; }
+
+/* Logo: görsel */
+body.erinay-logo-gorsel #login h1 a {
+	background-image: var(--er-logo);
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	width: 100%;
+	max-width: 100%;
+	height: var(--er-logo-boy, 80px);
+	margin: 0 auto 20px;
+}
+/* Logo: site adı yazısı */
+body.erinay-logo-yazi #login h1 a {
+	background: none;
+	text-indent: 0;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	font-size: calc(var(--er-logo-boy, 80px) / 3);
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.5px;
+	color: #1d2327;
+	margin: 0 auto 20px;
+	text-decoration: none;
+}
+
+/* Form alanları ve düğme */
+body.erinay-giris[class*="erinay-s-"] form .input,
+body.erinay-giris[class*="erinay-s-"] input[type="text"],
+body.erinay-giris[class*="erinay-s-"] input[type="password"],
+body.erinay-giris[class*="erinay-s-"] input[type="email"] {
+	border-radius: 8px;
+	font-size: 16px;
+	padding: 6px 12px;
+	min-height: 42px;
+}
+body.erinay-giris[class*="erinay-s-"] input:focus {
+	border-color: var(--er-renk);
+	box-shadow: 0 0 0 1px var(--er-renk);
+	outline: 2px solid transparent;
+}
+body.erinay-giris[class*="erinay-s-"] .button.wp-hide-pw { min-height: 42px; color: #50575e; }
+body.erinay-giris[class*="erinay-s-"] .button.wp-hide-pw:focus { border-color: var(--er-renk); box-shadow: 0 0 0 1px var(--er-renk); }
+body.erinay-giris[class*="erinay-s-"] .forgetmenot { float: none; margin-bottom: 14px; }
+/* "Beni hatırla" solda, "Şifremi unuttum" sağda (bağlantıyı modülün betiği taşır) */
+body.erinay-giris[class*="erinay-s-"] .forgetmenot.erinay-hatirla-satir { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+body.erinay-giris[class*="erinay-s-"] .erinay-unuttum { font-size: 13px; color: #50575e; text-decoration: none; margin-left: auto; }
+body.erinay-giris[class*="erinay-s-"] .erinay-unuttum:hover,
+body.erinay-giris[class*="erinay-s-"] .erinay-unuttum:focus { color: var(--er-renk); text-decoration: underline; }
+body.erinay-giris.erinay-s-tam-ekran .erinay-unuttum { color: rgba(255, 255, 255, 0.75); }
+body.erinay-giris.erinay-s-tam-ekran .erinay-unuttum:hover { color: #fff; }
+body.erinay-giris.erinay-s-sade #login .erinay-unuttum { text-transform: none; letter-spacing: 0; }
+body.erinay-giris[class*="erinay-s-"] #backtoblog { margin-top: 14px; }
+body.erinay-giris[class*="erinay-s-"] #backtoblog a { font-size: 13px; }
+body.erinay-giris[class*="erinay-s-"] .submit { display: block; }
+body.erinay-giris[class*="erinay-s-"] .button-primary {
+	float: none;
+	width: 100%;
+	min-height: 44px;
+	border-radius: 8px;
+	font-size: 15px;
+	font-weight: 600;
+	background: var(--er-renk);
+	border-color: var(--er-renk);
+	color: var(--er-renk-yazi);
+	text-shadow: none;
+	box-shadow: none;
+	transition: filter 0.15s;
+}
+body.erinay-giris[class*="erinay-s-"] .button-primary:hover,
+body.erinay-giris[class*="erinay-s-"] .button-primary:focus { background: var(--er-renk); border-color: var(--er-renk); color: var(--er-renk-yazi); filter: brightness(1.12); }
+body.erinay-giris[class*="erinay-s-"] .button-primary:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--er-renk); }
+body.erinay-giris[class*="erinay-s-"] input[type="checkbox"]:checked::before { filter: grayscale(1) brightness(0.3); }
+body.erinay-giris[class*="erinay-s-"] .message,
+body.erinay-giris[class*="erinay-s-"] .notice,
+body.erinay-giris[class*="erinay-s-"] #login_error { border-radius: 8px; border-left-color: var(--er-renk); }
+body.erinay-giris[class*="erinay-s-"] #login_error { border-left-color: #d63638; }
+body.erinay-giris[class*="erinay-s-"] #nav,
+body.erinay-giris[class*="erinay-s-"] #backtoblog { text-align: center; padding: 0; }
+body.erinay-giris[class*="erinay-s-"] #nav a,
+body.erinay-giris[class*="erinay-s-"] #backtoblog a { color: #50575e; }
+body.erinay-giris[class*="erinay-s-"] #nav a:hover,
+body.erinay-giris[class*="erinay-s-"] #backtoblog a:hover { color: var(--er-renk); }
+body.erinay-giris[class*="erinay-s-"] .language-switcher { margin-top: 8px; }
+body.erinay-giris[class*="erinay-s-"] .privacy-policy-page-link { margin: 12px 0 0; }
+
+/* Önizleme penceresinde tıklamalar kapalı */
+body.erinay-onizleme #login a, body.erinay-onizleme form { pointer-events: none; }
+
+/* Arka plan görseli (kart, tam ekran, yan panel) */
+body.erinay-giris.erinay-arka-var.erinay-s-kart,
+body.erinay-giris.erinay-s-tam-ekran,
+body.erinay-giris.erinay-arka-var.erinay-s-yan-panel {
+	background: var(--er-renk) var(--er-arka) center / cover no-repeat fixed;
+}
+
+/* Koyu zemindeki yazılar */
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart #nav a,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart #backtoblog a,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart .erinay-imza,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart.erinay-logo-yazi #login h1 a { color: #fff; }
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart #nav a,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart #backtoblog a { opacity: 0.85; }
+
+/* ---------- 1. Ortalı kart ---------- */
+body.erinay-giris.erinay-s-kart { background: #f3f4f6; }
+body.erinay-giris.erinay-s-kart.erinay-arka-yok { background: #f3f4f6; }
+body.erinay-giris.erinay-s-kart #loginform,
+body.erinay-giris.erinay-s-kart #lostpasswordform,
+body.erinay-giris.erinay-s-kart #registerform,
+body.erinay-giris.erinay-s-kart #resetpassform {
+	border: 1px solid #e3e3e6;
+	border-radius: 14px;
+	padding: 26px 26px 22px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+body.erinay-giris.erinay-arka-var.erinay-s-kart #loginform,
+body.erinay-giris.erinay-arka-var.erinay-s-kart #lostpasswordform,
+body.erinay-giris.erinay-arka-var.erinay-s-kart #registerform,
+body.erinay-giris.erinay-arka-var.erinay-s-kart #resetpassform { border-color: transparent; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+
+/* ---------- Sahne: bölünmüş ekran, tam ekran, yan panel ---------- */
+.erinay-sahne { display: none; }
+body.erinay-giris.erinay-s-bolunmus .erinay-sahne,
+body.erinay-giris.erinay-s-tam-ekran .erinay-sahne,
+body.erinay-giris.erinay-s-yan-panel .erinay-sahne { display: block; position: fixed; top: 0; bottom: 0; z-index: 0; color: #fff; }
+.erinay-sahne-ic { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 56px; }
+.erinay-sahne-site { font-size: 15px; font-weight: 600; letter-spacing: 0.2px; opacity: 0.9; }
+.erinay-sahne-metin strong { display: block; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; max-width: 520px; }
+.erinay-sahne-metin span { display: block; font-size: 16px; line-height: 1.5; margin-top: 12px; opacity: 0.8; max-width: 480px; }
+
+/* ---------- 2. Bölünmüş ekran ---------- */
+body.erinay-giris.erinay-s-bolunmus { background: #fff; padding-left: 50%; }
+body.erinay-giris.erinay-s-bolunmus .erinay-sahne { left: 0; width: 50%; background: var(--er-renk) var(--er-arka) center / cover no-repeat; color: var(--er-renk-yazi); }
+body.erinay-giris.erinay-s-bolunmus.erinay-arka-var .erinay-sahne { color: #fff; }
+body.erinay-giris.erinay-s-bolunmus.erinay-arka-var.erinay-ton-acik .erinay-sahne { color: #1d2327; }
+body.erinay-giris.erinay-s-bolunmus.erinay-arka-var.erinay-ton-koyu .erinay-sahne::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.5));
+}
+body.erinay-giris.erinay-s-bolunmus #loginform,
+body.erinay-giris.erinay-s-bolunmus #lostpasswordform,
+body.erinay-giris.erinay-s-bolunmus #registerform,
+body.erinay-giris.erinay-s-bolunmus #resetpassform { border: 0; box-shadow: none; padding: 8px 0 0; background: transparent; }
+
+/* ---------- 3. Tam ekran ---------- */
+body.erinay-giris.erinay-s-tam-ekran .erinay-sahne { left: 0; right: 0; pointer-events: none; }
+body.erinay-giris.erinay-s-tam-ekran .erinay-sahne::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 60%);
+}
+body.erinay-giris.erinay-s-tam-ekran.erinay-ton-acik .erinay-sahne { color: #1d2327; }
+body.erinay-giris.erinay-s-tam-ekran.erinay-ton-acik .erinay-sahne::before { display: none; }
+body.erinay-giris.erinay-s-tam-ekran .erinay-sahne-metin { max-width: 40%; }
+body.erinay-giris.erinay-s-tam-ekran #login,
+body.erinay-giris.erinay-s-tam-ekran .language-switcher,
+body.erinay-giris.erinay-s-tam-ekran .erinay-imza { position: relative; z-index: 1; }
+body.erinay-giris.erinay-s-tam-ekran #login {
+	background: rgba(17, 17, 20, 0.82);
+	border-radius: 18px;
+	padding: 30px 28px 22px;
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+	color: #fff;
+	width: 360px;
+}
+body.erinay-giris.erinay-s-tam-ekran.erinay-logo-yazi #login h1 a { color: #fff; }
+body.erinay-giris.erinay-s-tam-ekran #login form { background: transparent; border: 0; box-shadow: none; padding: 0; margin-top: 8px; }
+body.erinay-giris.erinay-s-tam-ekran #login label { color: rgba(255, 255, 255, 0.85); }
+body.erinay-giris.erinay-s-tam-ekran #login .input,
+body.erinay-giris.erinay-s-tam-ekran #login input[type="text"],
+body.erinay-giris.erinay-s-tam-ekran #login input[type="password"],
+body.erinay-giris.erinay-s-tam-ekran #login input[type="email"] { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+body.erinay-giris.erinay-s-tam-ekran #login .button.wp-hide-pw { color: rgba(255, 255, 255, 0.8); }
+body.erinay-giris.erinay-s-tam-ekran #login input[type="checkbox"] { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.35); }
+body.erinay-giris.erinay-s-tam-ekran #login input[type="checkbox"]:checked::before { filter: invert(1); }
+body.erinay-giris.erinay-s-tam-ekran #nav a,
+body.erinay-giris.erinay-s-tam-ekran #backtoblog a { color: rgba(255, 255, 255, 0.75); }
+body.erinay-giris.erinay-s-tam-ekran #nav a:hover,
+body.erinay-giris.erinay-s-tam-ekran #backtoblog a:hover { color: #fff; }
+body.erinay-giris.erinay-s-tam-ekran .erinay-imza { color: rgba(255, 255, 255, 0.75); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+body.erinay-giris.erinay-s-tam-ekran.erinay-ton-acik .erinay-imza { color: #50575e; text-shadow: none; }
+body.erinay-giris.erinay-s-tam-ekran .language-switcher label .dashicons { color: #fff; }
+
+/* ---------- 4. Yan panel ---------- */
+body.erinay-giris.erinay-s-yan-panel { padding-right: calc(100% - 440px); }
+body.erinay-giris.erinay-s-yan-panel::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 440px;
+	background: #fff;
+	box-shadow: 10px 0 40px rgba(0, 0, 0, 0.18);
+	z-index: 0;
+}
+body.erinay-giris.erinay-s-yan-panel.erinay-arka-yok { background: var(--er-renk); }
+body.erinay-giris.erinay-s-yan-panel #login,
+body.erinay-giris.erinay-s-yan-panel .language-switcher,
+body.erinay-giris.erinay-s-yan-panel .erinay-imza { position: relative; z-index: 1; }
+body.erinay-giris.erinay-s-yan-panel #loginform,
+body.erinay-giris.erinay-s-yan-panel #lostpasswordform,
+body.erinay-giris.erinay-s-yan-panel #registerform,
+body.erinay-giris.erinay-s-yan-panel #resetpassform { border: 0; box-shadow: none; padding: 8px 0 0; background: transparent; }
+body.erinay-giris.erinay-s-yan-panel .erinay-sahne { left: 440px; right: 0; }
+body.erinay-giris.erinay-s-yan-panel .erinay-sahne-ic { justify-content: flex-end; padding: 56px; }
+body.erinay-giris.erinay-s-yan-panel .erinay-sahne-site { display: none; }
+body.erinay-giris.erinay-s-yan-panel.erinay-arka-yok .erinay-sahne { color: var(--er-renk-yazi); }
+body.erinay-giris.erinay-s-yan-panel.erinay-ton-acik .erinay-sahne { color: #1d2327; }
+body.erinay-giris.erinay-s-yan-panel.erinay-ton-koyu .erinay-sahne-metin { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+
+/* ---------- 5. Sade ---------- */
+body.erinay-giris.erinay-s-sade { background: #fff; }
+body.erinay-giris.erinay-s-sade::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--er-renk); }
+body.erinay-giris.erinay-s-sade #login { width: 360px; }
+body.erinay-giris.erinay-s-sade #login form { border: 0; box-shadow: none; background: transparent; padding: 0; }
+body.erinay-giris.erinay-s-sade #loginform::before {
+	content: var(--er-baslik);
+	display: block;
+	font-size: 22px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0 0 22px;
+	text-align: center;
+}
+body.erinay-giris.erinay-s-sade #login label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: #646970; }
+body.erinay-giris.erinay-s-sade #login .forgetmenot label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 14px; }
+body.erinay-giris.erinay-s-sade #login .input,
+body.erinay-giris.erinay-s-sade #login input[type="text"],
+body.erinay-giris.erinay-s-sade #login input[type="password"],
+body.erinay-giris.erinay-s-sade #login input[type="email"] {
+	border: 0;
+	border-bottom: 2px solid #dcdcde;
+	border-radius: 0;
+	background: transparent;
+	padding-left: 2px;
+	box-shadow: none;
+}
+body.erinay-giris.erinay-s-sade #login input:focus { border-bottom-color: var(--er-renk); box-shadow: none; }
+body.erinay-giris.erinay-s-sade #login .button.wp-hide-pw { border: 0; }
+body.erinay-giris.erinay-s-sade .button-primary { border-radius: 999px; }
+
+/* ---------- Tablet ve telefon ---------- */
+@media (max-width: 960px) {
+	.erinay-sahne-ic { padding: 32px; }
+	.erinay-sahne-metin strong { font-size: 26px; }
+}
+@media (max-width: 782px) {
+	body.erinay-giris.erinay-s-bolunmus { padding-left: 0; justify-content: flex-start; }
+	body.erinay-giris.erinay-s-bolunmus .erinay-sahne { position: relative; width: 100%; align-self: stretch; min-height: 190px; }
+	body.erinay-giris.erinay-s-bolunmus .erinay-sahne-ic { padding: 24px; gap: 24px; }
+	body.erinay-giris.erinay-s-bolunmus .erinay-sahne-metin strong { font-size: 22px; }
+	body.erinay-giris.erinay-s-bolunmus .erinay-sahne-metin span { font-size: 14px; margin-top: 6px; }
+
+	body.erinay-giris.erinay-s-tam-ekran .erinay-sahne { display: none; }
+	body.erinay-giris.erinay-s-tam-ekran #login { width: auto; margin: 24px 16px 0; padding: 24px 20px 16px; }
+
+	body.erinay-giris.erinay-s-yan-panel { padding-right: 0; background: #fff; }
+	body.erinay-giris.erinay-s-yan-panel::before { width: 100%; box-shadow: none; }
+	body.erinay-giris.erinay-s-yan-panel .erinay-sahne { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.erinay-giris .button-primary { transition: none; }
+}
+
+/* Dil seçici */
+body.erinay-giris.erinay-s-tam-ekran .language-switcher label,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart .language-switcher label { color: #fff; }
+body.erinay-giris.erinay-s-tam-ekran .language-switcher .dashicons,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart .language-switcher .dashicons { color: #fff; }
+body.erinay-giris[class*="erinay-s-"] .language-switcher .button { border-radius: 8px; color: var(--er-renk); border-color: var(--er-renk); }
+body.erinay-giris.erinay-s-tam-ekran .language-switcher .button,
+body.erinay-giris.erinay-arka-var.erinay-ton-koyu.erinay-s-kart .language-switcher .button { color: #fff; border-color: rgba(255, 255, 255, 0.6); background: transparent; }
+body.erinay-giris[class*="erinay-s-"] .language-switcher select { border-radius: 8px; }

@@ -1,0 +1,108 @@
+/* İki adımlı doğrulama: giriş sayfasındaki ikinci adım (tasarım B: altı ayrı hane) ve panel sayfaları. */
+
+.eia-form { text-align: center; }
+.eia-form .eia-ikon { display: block; margin: 0 auto 6px; font-size: 34px; width: 34px; height: 34px; color: var(--er-renk, #2271b1); }
+.eia-form .eia-ikon-tamam { color: #12805c; }
+/* Yazılar giriş ekranı şablonunun rengini alır (koyu şablonlarda da okunsun). */
+.eia-baslik { margin: 0 0 6px; font-size: 18px; font-weight: 600; line-height: 1.3; color: inherit; }
+.eia-metin { margin: 0 0 14px !important; font-size: 13px; line-height: 1.55; color: inherit; opacity: 0.85; }
+.eia-form .eia-adimlar, .eia-form .eia-yok, .eia-form .eia-elle, .eia-form .eia-yok summary, .eia-form .eia-elle summary, .eia-form .eia-yok p { color: inherit; }
+.eia-form .eia-adimlar, .eia-form .eia-yok summary, .eia-form .eia-elle summary { opacity: 0.85; }
+.eia-form .eia-cihaz { margin: 0 0 14px; font-size: 13px; text-align: left; }
+.eia-form .eia-cihaz label { display: inline-flex; align-items: center; gap: 6px; }
+.eia-form .submit { margin: 0; }
+.eia-form .eia-gonder { width: 100%; float: none !important; }
+.eia-alt { margin: 12px 0 0 !important; font-size: 13px; }
+.eia-alt .button-link { font-size: 13px; }
+
+/* Kod kutuları: tek gerçek alan, betik çalışınca altı kutu gibi görünür. */
+.eia-kutular { position: relative; max-width: 260px; margin: 0 auto 16px; }
+.eia-kutular input { width: 100%; margin: 0; font-size: 22px; letter-spacing: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.eia-haneler { display: none; }
+.eia-js .eia-haneler { display: flex; justify-content: center; gap: 6px; }
+.eia-js .eia-haneler span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 46px;
+	border: 1px solid #8c8f94;
+	border-radius: 8px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 22px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+.eia-js .eia-haneler span:nth-child(3) { margin-right: 10px; }
+.eia-js .eia-haneler span.is-aktif { border-color: var(--er-renk, #2271b1); box-shadow: 0 0 0 1px var(--er-renk, #2271b1); }
+.eia-js .eia-kutular input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	font-size: 16px; /* telefonda yakınlaştırma olmasın */
+	color: transparent;
+	caret-color: transparent;
+	cursor: text;
+}
+.eia-kutular.is-hata .eia-haneler span { border-color: #d63638; }
+
+/* Yedek kod ve diğer yollar */
+.eia-form .eia-yedek-alan { text-align: center; font-family: Consolas, Monaco, monospace; letter-spacing: 2px; }
+.eia-yollar { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 !important; }
+.eia-yollar .button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.eia-yollar .button .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.eia-yok { margin-top: 6px; font-size: 13px; text-align: left; }
+.eia-yok summary { cursor: pointer; color: #50575e; }
+.eia-yok p { margin: 8px 0 0; line-height: 1.55; color: #3c434a; }
+
+/* Kurulum */
+.eia-adimlar { margin: 0 0 12px 18px; padding: 0; text-align: left; font-size: 13px; line-height: 1.5; color: #3c434a; }
+.eia-adimlar li { margin: 0 0 4px; }
+.eia-qr { display: flex; justify-content: center; margin: 4px auto 10px; }
+.eia-qr svg, .eia-qr canvas { display: block; width: 180px; height: 180px; padding: 8px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.eia-qr:empty { display: none; }
+.eia-elle { margin: 0 0 14px; font-size: 13px; text-align: left; }
+.eia-elle summary { cursor: pointer; color: #50575e; }
+.eia-elle p { margin: 6px 0 0; }
+.eia-anahtar { display: inline-block; padding: 4px 6px; font-size: 13px; letter-spacing: 1px; word-break: break-all; background: #f0f0f1; border-radius: 4px; }
+
+/* Yedek kodlar */
+.eia-kodlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.eia-kodlar li { margin: 0; }
+.eia-kodlar code { display: block; padding: 6px 4px; color: #1d2327; font-size: 14px; letter-spacing: 1px; text-align: center; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 6px; }
+.eia-kod-dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px !important; }
+.eia-kod-dugmeler .button { display: inline-flex; align-items: center; gap: 4px; }
+.eia-kod-dugmeler .dashicons { font-size: 16px; width: 16px; height: 16px; }
+
+/* Panel sayfaları */
+.eia-ayar .eia-kart { max-width: 760px; }
+.eia-ayar .eia-kart h2 { display: flex; align-items: center; gap: 6px; }
+.eia-rozet { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #f0f0f1; color: #50575e; }
+.eia-rozet-acik { background: #e6f4ea; color: #12805c; }
+.eia-rozet-uyari { background: #fcf3e1; color: #8a5a00; }
+.eia-ayar .eia-tablo { max-width: 900px; }
+.eia-ayar .eia-tablo td { vertical-align: middle; }
+.eia-kurtarma { border-left: 4px solid #dba617; }
+.eia-kurtarma ol { margin-left: 18px; }
+.eia-profil .eia-kurulum { text-align: left; }
+.eia-profil .eia-qr { justify-content: flex-start; }
+.eia-profil .eia-kutular { margin: 0 0 12px; }
+.eia-profil .eia-kodlar { max-width: 360px; }
+.eia-profil .eia-kod-dugmeler { justify-content: flex-start; }
+.eia-sifre { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; }
+
+@media print {
+	body * { visibility: hidden !important; }
+	.eia-kodlar, .eia-kodlar * { visibility: visible !important; }
+	.eia-kodlar { position: absolute; top: 0; left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.eia-js .eia-haneler span { transition: none; }
+}

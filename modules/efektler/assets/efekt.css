@@ -1,0 +1,90 @@
+/* Erinay efektleri: site tarafı. Sınıfları yalnızca efekt.js ekler; betik çalışmazsa hiçbir içerik gizlenmez. */
+
+/* Kaydırınca belirme */
+.ef-b { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1), filter .7s ease; }
+.ef-b:not(.ef-b-gor) { opacity: 0; }
+.ef-b-yukari:not(.ef-b-gor) { transform: translate3d(0, 28px, 0); }
+.ef-b-buyu:not(.ef-b-gor) { transform: scale(.94); }
+.ef-b-bulanik:not(.ef-b-gor) { filter: blur(8px); }
+
+/* Paralaks */
+.ef-p { isolation: isolate; overflow: hidden; }
+.ef-p-katman { position: absolute; left: 0; right: 0; top: -15%; height: 130%; z-index: -1; background-size: cover; background-repeat: no-repeat; pointer-events: none; will-change: transform; }
+
+/* Yukarı çık */
+.ef-yukari {
+	position: fixed; bottom: 20px; z-index: 99989; width: 48px; height: 48px; padding: 0; margin: 0;
+	display: flex; align-items: center; justify-content: center;
+	border: 0; border-radius: 50%; cursor: pointer;
+	background: var(--ef-renk, #111); color: var(--ef-renk-yazi, #fff);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+	opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9);
+	transition: opacity .25s ease, transform .25s ease, bottom .25s ease, visibility 0s linear .25s;
+	-webkit-tap-highlight-color: transparent;
+}
+.ef-yukari.ef-sag { right: 20px; }
+.ef-yukari.ef-sol { left: 20px; }
+.ef-yukari.ef-gor { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .25s ease, bottom .25s ease; }
+.ef-yukari:hover { transform: translateY(-2px); }
+.ef-yukari:focus-visible { outline: 3px solid var(--ef-renk, #111); outline-offset: 3px; }
+.ef-yukari svg { display: block; }
+.ef-y-halka { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ef-y-halka circle { fill: none; stroke-width: 2.5; }
+.ef-y-iz { stroke: currentColor; opacity: .2; }
+.ef-y-dolu { stroke: currentColor; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; }
+.ef-y-ok { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Okuma çubuğu */
+.ef-okuma { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 99999; pointer-events: none; }
+.ef-okuma i { display: block; height: 100%; background: var(--ef-renk, #111); transform: scaleX(0); transform-origin: 0 50%; }
+.admin-bar .ef-okuma { top: 32px; }
+@media (max-width: 782px) { .admin-bar .ef-okuma { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .ef-okuma { top: 0; } }
+
+/* İmleç: halka ve dalga her zeminde görünsün diye "fark" karışımıyla beyaz çizilir */
+.ef-halka { position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: difference; opacity: 0; transition: opacity .2s ease; }
+.ef-halka.ef-gor { opacity: 1; }
+.ef-halka i { display: block; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #fff; border-radius: 50%; box-sizing: border-box; transition: transform .25s ease, background-color .25s ease; }
+.ef-halka.ef-buyuk i { transform: scale(1.6); background-color: rgba(255, 255, 255, .12); }
+.ef-iz { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2147482999; pointer-events: none; }
+.ef-dalga { position: fixed; z-index: 2147483000; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; pointer-events: none; mix-blend-mode: difference; animation: ef-dalga .6s ease-out forwards; }
+@keyframes ef-dalga { to { transform: scale(4); opacity: 0; } }
+
+/* Mıknatıs ve 3B eğilme */
+.ef-mk { transition: transform .25s cubic-bezier(.2, .7, .2, 1) !important; }
+.ef-egil { transition: transform .45s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.ef-egil.ef-egil-aktif { transition: transform .08s linear; }
+
+/* Düğme parıltısı */
+.ef-pa { overflow: hidden; }
+.ef-pa-isik { position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); transform: translateX(-160%) skewX(-20deg); }
+.ef-pa:hover .ef-pa-isik, .ef-pa:focus-visible .ef-pa-isik { transition: transform .75s ease; transform: translateX(330%) skewX(-20deg); }
+.erinay-parilti .ef-pa-isik { animation: ef-parla 4.5s ease-in-out infinite; }
+@keyframes ef-parla { 0%, 72% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(330%) skewX(-20deg); } }
+
+/* Görsel büyütme */
+.ef-gz { overflow: hidden; }
+.ef-gz img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.ef-gz:hover img { transform: scale(1.06); }
+
+/* Parçacıklar */
+.ef-pc-kok { isolation: isolate; }
+.ef-pc { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* Daktilo */
+.ef-dk-imlec { display: inline-block; width: .07em; min-width: 2px; height: 1em; margin-left: .06em; vertical-align: -.12em; background: currentColor; animation: ef-yanip 1s steps(1) infinite; }
+@keyframes ef-yanip { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+	.ef-yukari { width: 44px; height: 44px; }
+	.ef-yukari.ef-sag { right: 14px; }
+	.ef-yukari.ef-sol { left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ef-yukari, .ef-yukari.ef-gor { transition: none; }
+	.ef-pa-isik, .ef-dk-imlec { display: none; }
+	.ef-gz img { transition: none; }
+}
+@media print {
+	.ef-yukari, .ef-okuma, .ef-halka, .ef-iz, .ef-pc { display: none !important; }
+}

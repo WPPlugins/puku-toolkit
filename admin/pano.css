@@ -1,0 +1,162 @@
+.erinay-pano {
+	--er-siyah: #111111;
+	--er-kenar: #e3e3e6;
+	--er-yazi: #1d2327;
+	--er-soluk: #646970;
+	--er-yesil: #12805c;
+	--er-yesil-zemin: #e6f4ee;
+	--er-sari: #9a6200;
+	--er-sari-zemin: #fcf3e1;
+	--er-mavi: #2271b1;
+	max-width: 1100px;
+	margin-top: 20px;
+}
+
+/* Karşılama bandı */
+.erinay-bant {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	background: var(--er-siyah);
+	color: #fff;
+	border-radius: 14px;
+	padding: 26px 28px;
+}
+.erinay-marka { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+.erinay-logo-ikon { width: 38px; height: 38px; }
+.erinay-selam { display: flex; flex-direction: column; gap: 4px; padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+.erinay-selam strong { font-size: 17px; font-weight: 600; }
+.erinay-selam span { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.erinay-bant-sag { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.erinay-surum-rozet { font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.erinay-destek {
+	color: #fff;
+	text-decoration: none;
+	font-size: 13px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 8px;
+	padding: 7px 14px;
+}
+.erinay-destek:hover, .erinay-destek:focus { background: #fff; color: var(--er-siyah); }
+
+.erinay-pano .erinay-bildirim { margin: 16px 0 0; }
+
+/* Durum kutucukları */
+.erinay-kutucuklar {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin: 18px 0 28px;
+}
+.erinay-kutu {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	background: #fff;
+	border: 1px solid var(--er-kenar);
+	border-radius: 12px;
+	padding: 16px 18px;
+	color: var(--er-yazi);
+	text-decoration: none;
+}
+a.erinay-kutu:hover { border-color: var(--er-mavi); }
+.erinay-kutu-etiket { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--er-soluk); }
+.erinay-kutu-etiket .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.erinay-kutu-deger { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.erinay-kutu-alt { font-size: 12px; color: var(--er-soluk); }
+.erinay-kutu.ton-iyi .erinay-kutu-alt, .erinay-kutu.ton-iyi .erinay-kutu-etiket .dashicons { color: var(--er-yesil); }
+.erinay-kutu.ton-uyari { border-color: #f0d199; }
+.erinay-kutu.ton-uyari .erinay-kutu-deger, .erinay-kutu.ton-uyari .erinay-kutu-alt, .erinay-kutu.ton-uyari .dashicons { color: var(--er-sari); }
+
+/* Dallar ve modül satırları */
+.erinay-dal { margin-bottom: 24px; }
+.erinay-dal-baslik { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: 0 0 10px; padding: 0 4px; }
+.erinay-dal-baslik .dashicons { color: var(--er-soluk); }
+.erinay-dal-sayi { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--er-soluk); }
+.erinay-liste { background: #fff; border: 1px solid var(--er-kenar); border-radius: 12px; overflow: hidden; }
+
+.erinay-satir { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-top: 1px solid var(--er-kenar); }
+.erinay-satir:first-child { border-top: 0; }
+.erinay-satir:target { background: #f6f7f7; }
+.erinay-satir-ikon {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: var(--er-soluk);
+}
+.erinay-satir.is-acik .erinay-satir-ikon { background: var(--er-siyah); color: #fff; }
+.erinay-satir-metin { flex: 1; min-width: 0; }
+.erinay-satir-ad { font-size: 14px; font-weight: 600; color: var(--er-yazi); }
+.erinay-satir-surum { font-weight: 400; font-size: 12px; color: #8c8f94; margin-left: 4px; }
+.erinay-satir-aciklama { font-size: 13px; color: var(--er-soluk); margin-top: 2px; }
+.erinay-satir-yerine { font-size: 12px; color: #8c8f94; margin-top: 4px; }
+.erinay-satir-cakisma { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--er-sari); background: var(--er-sari-zemin); border-radius: 6px; padding: 5px 8px; margin-top: 8px; }
+.erinay-satir-cakisma .dashicons { font-size: 16px; width: 16px; height: 16px; }
+
+.erinay-satir-sag { display: flex; align-items: center; gap: 14px; flex: none; }
+.erinay-satir-sag .erinay-bilgi-soru { margin-right: -6px; }
+.erinay-satir-sag form { margin: 0; display: flex; }
+.erinay-ayar { font-size: 13px; text-decoration: none; }
+.erinay-durum { font-size: 12px; padding: 3px 10px; border-radius: 20px; background: #f0f0f1; color: var(--er-soluk); min-width: 44px; text-align: center; }
+.erinay-satir.is-acik .erinay-durum { background: var(--er-yesil-zemin); color: var(--er-yesil); }
+
+.erinay-anahtar {
+	position: relative;
+	width: 42px;
+	height: 24px;
+	border: 0;
+	border-radius: 12px;
+	background: #c3c4c7;
+	cursor: pointer;
+	padding: 0;
+	transition: background 0.15s;
+}
+.erinay-anahtar::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	transition: left 0.15s;
+}
+.erinay-anahtar.on { background: var(--er-yesil); }
+.erinay-anahtar.on::after { left: 21px; }
+.erinay-anahtar:focus-visible { outline: 2px solid var(--er-mavi); outline-offset: 2px; }
+
+.erinay-bos { background: #fff; border: 1px dashed var(--er-kenar); border-radius: 12px; padding: 24px; color: var(--er-soluk); text-align: center; }
+.erinay-pro-kart { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--er-kenar); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+.erinay-pro-kart-metin { display: flex; flex-direction: column; gap: 4px; flex: 1; font-size: 13px; color: var(--er-soluk); }
+.erinay-pro-kart-metin strong { font-size: 14px; color: var(--er-yazi); }
+.erinay-pro-kart .button { flex-shrink: 0; }
+@media (max-width: 600px) { .erinay-pro-kart { flex-direction: column; align-items: flex-start; } }
+.erinay-alt-bilgi { font-size: 12px; color: #8c8f94; margin-top: 8px; }
+
+/* Tablet ve telefon */
+@media (max-width: 960px) {
+	.erinay-kutucuklar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 782px) {
+	.erinay-bant { flex-wrap: wrap; gap: 14px; padding: 20px; }
+	.erinay-selam { padding-left: 0; border-left: 0; flex-basis: 100%; order: 3; }
+	.erinay-satir { flex-wrap: wrap; }
+	.erinay-satir-metin { flex-basis: calc(100% - 56px); }
+	.erinay-satir-sag { width: 100%; justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.erinay-anahtar, .erinay-anahtar::after { transition: none; }
+}
+
+/* Ayrı eklenti olarak kurulan Erinay uygulamaları */
+.erinay-ayri-rozet { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 500; color: var(--er-mavi); background: #eef4fb; border-radius: 999px; padding: 1px 8px; vertical-align: 1px; }
+
+/* Lisans isteyen modüller */
+.erinay-pro-rozet { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 4px; background: #a4161a; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .08em; line-height: 1.6; vertical-align: 1px; }

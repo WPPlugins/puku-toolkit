@@ -1,0 +1,178 @@
+.erinay-ge { max-width: 1400px; }
+.erinay-ge-duzen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; margin-top: 16px; }
+.erinay-ge-bolum { background: #fff; border: 1px solid #e3e3e6; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+.erinay-ge-bolum h2 { margin: 0 0 14px; font-size: 15px; }
+.erinay-ge-bolum[hidden], .erinay-ge [data-goster][hidden] { display: none; }
+.erinay-ge-etiket { display: block; font-weight: 600; margin-bottom: 6px; }
+.erinay-ge-satir { margin-bottom: 16px; }
+.erinay-ge-satir:last-child { margin-bottom: 0; }
+.erinay-ge-satir > label { display: block; margin: 4px 0; }
+
+/* Şablon kartları */
+.erinay-ge-sablonlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.erinay-ge-sablon { position: relative; display: flex; flex-direction: column; gap: 4px; border: 2px solid #e3e3e6; border-radius: 10px; padding: 8px; cursor: pointer; }
+.erinay-ge-sablon:hover { border-color: #c3c4c7; }
+.erinay-ge-sablon input { position: absolute; opacity: 0; pointer-events: none; }
+.erinay-ge-sablon:has(input:checked) { border-color: #111; }
+.erinay-ge-sablon:has(input:focus-visible) { outline: 2px solid #2271b1; outline-offset: 2px; }
+.erinay-ge-sablon-ad { font-weight: 600; font-size: 13px; }
+.erinay-ge-sablon-aciklama { font-size: 12px; color: #646970; line-height: 1.4; }
+
+/* Şablon minyatürleri: i = zemin/sahne, b = form, em = vurgu */
+.erinay-ge-mini { position: relative; display: block; height: 84px; border-radius: 6px; overflow: hidden; background: #f0f0f1; }
+.erinay-ge-mini i, .erinay-ge-mini b, .erinay-ge-mini em { position: absolute; display: block; }
+.mini-varsayilan b { left: 35%; right: 35%; top: 30%; bottom: 18%; background: #fff; border: 1px solid #c3c4c7; }
+.mini-varsayilan i { left: 46%; top: 10%; width: 8%; height: 14%; border-radius: 50%; background: #3c434a; }
+.mini-kart { background: #f3f4f6; }
+.mini-kart b { left: 32%; right: 32%; top: 24%; bottom: 14%; background: #fff; border-radius: 6px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); }
+.mini-kart em { left: 38%; right: 38%; bottom: 22%; height: 9%; background: #111; border-radius: 3px; }
+.mini-kart i { left: 42%; right: 42%; top: 9%; height: 9%; background: #111; border-radius: 2px; }
+.mini-bolunmus i { left: 0; top: 0; bottom: 0; width: 50%; background: #1f3a5f; }
+.mini-bolunmus b { left: 50%; right: 0; top: 0; bottom: 0; background: #fff; }
+.mini-bolunmus em { left: 60%; right: 10%; top: 58%; height: 10%; background: #1f3a5f; border-radius: 3px; }
+.mini-tam-ekran { background: linear-gradient(135deg, #2b2350, #c76b7a); }
+.mini-tam-ekran b { left: 34%; right: 34%; top: 16%; bottom: 16%; background: rgba(17, 17, 20, 0.85); border-radius: 6px; }
+.mini-tam-ekran em { left: 39%; right: 39%; bottom: 26%; height: 9%; background: #fff; border-radius: 3px; }
+.mini-yan-panel { background: linear-gradient(135deg, #0b4f4a, #0e7c66); }
+.mini-yan-panel b { left: 0; top: 0; bottom: 0; width: 36%; background: #fff; box-shadow: 3px 0 8px rgba(0, 0, 0, 0.2); }
+.mini-yan-panel em { left: 6%; width: 24%; top: 58%; height: 10%; background: #0e7c66; border-radius: 3px; }
+.mini-sade { background: #fff; border: 1px solid #e3e3e6; }
+.mini-sade i { left: 0; right: 0; top: 0; height: 5%; background: #111; }
+.mini-sade b { left: 34%; right: 34%; top: 40%; height: 2px; background: #c3c4c7; box-shadow: 0 12px 0 #c3c4c7; }
+.mini-sade em { left: 36%; right: 36%; bottom: 16%; height: 10%; background: #111; border-radius: 20px; }
+
+/* Arka planlar */
+.erinay-ge-arkalar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.erinay-ge-arka { position: relative; cursor: pointer; border-radius: 8px; border: 2px solid transparent; padding: 2px; }
+.erinay-ge-arka input { position: absolute; opacity: 0; pointer-events: none; }
+.erinay-ge-arka img, .erinay-ge-arka-yok, .erinay-ge-ozel-onizleme { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.erinay-ge-arka-yok { background: #f0f0f1; color: #646970; font-size: 12px; }
+.erinay-ge-ozel-onizleme { background: #f0f0f1 center / cover; color: #646970; border: 1px dashed #c3c4c7; box-sizing: border-box; }
+.erinay-ge-arka:has(input:checked) { border-color: #111; }
+.erinay-ge-arka:has(input:focus-visible) { outline: 2px solid #2271b1; }
+
+/* Logo ve renk */
+.erinay-ge-logo { display: flex; gap: 14px; align-items: center; }
+.erinay-ge-boyut { margin-top: 14px; }
+.erinay-ge-boyut-ic { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.erinay-ge-boyut-ic .dashicons { color: #8c8f94; }
+.erinay-ge-boyut-ic input[type="range"] { flex: 1; min-width: 120px; max-width: 260px; accent-color: #111; }
+.erinay-ge-boyut-ic output { min-width: 52px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.erinay-ge-logo-kutu { flex: none; display: flex; align-items: center; justify-content: center; width: 120px; height: 64px; border: 1px solid #e3e3e6; border-radius: 8px; background: #f6f7f7 center / contain no-repeat; text-align: center; font-size: 12px; color: #646970; padding: 4px; box-sizing: border-box; }
+.erinay-ge-renkler { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.erinay-ge-renk { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #c3c4c7; cursor: pointer; padding: 0; }
+.erinay-ge-renk.is-secili { box-shadow: 0 0 0 2px #111; }
+#erinay-renk { width: 44px; height: 30px; padding: 0 2px; border: 1px solid #c3c4c7; border-radius: 6px; cursor: pointer; background: #fff; }
+
+/* Önizleme */
+.erinay-ge-onizleme { position: sticky; top: 46px; }
+.erinay-ge-onizleme-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.erinay-ge-cihaz { display: inline-flex; border: 1px solid #c3c4c7; border-radius: 8px; overflow: hidden; }
+.erinay-ge-cihaz button { background: #fff; border: 0; padding: 4px 10px; cursor: pointer; color: #50575e; }
+.erinay-ge-cihaz button.is-secili { background: #111; color: #fff; }
+.erinay-ge-cerceve { position: relative; border: 1px solid #c3c4c7; border-radius: 12px; overflow: hidden; background: #f0f0f1; }
+.erinay-ge-cerceve[data-cihaz="masaustu"] { aspect-ratio: 16 / 10; }
+.erinay-ge-cerceve[data-cihaz="telefon"] { width: 300px; height: 600px; margin: 0 auto; border-radius: 28px; border-width: 8px; border-color: #111; }
+#erinay-ge-iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+
+/* Sağ sütun kaydırınca yerinde kalsın. Yapışkan olan, ızgaranın doğrudan çocuğudur (önizlemenin kendisi
+   ya da onu saran div): sarmalayıcının içindeki önizleme yapışamaz, çünkü sarmalayıcı yalnızca kendi boyu kadardır.
+   Telefon çerçevesi ekran yüksekliğine sığar; altındaki açıklama kesilmez. */
+@media (min-width: 1281px) {
+	.erinay-ge-duzen > div:last-child { position: sticky; top: 46px; }
+	.erinay-ge-duzen > div:last-child .erinay-ge-onizleme { position: static; }
+	.erinay-ge-cerceve[data-cihaz="telefon"] { width: auto; height: min(600px, calc(100vh - 190px)); aspect-ratio: 1 / 2; }
+}
+
+@media (max-width: 1280px) {
+	.erinay-ge-duzen { grid-template-columns: minmax(0, 1fr); }
+	.erinay-ge-onizleme { position: static; }
+	.erinay-ge-arkalar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 782px) {
+	.erinay-ge-sablonlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.erinay-ge-arkalar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.erinay-ge-cerceve[data-cihaz="telefon"] { width: 260px; height: 520px; }
+}
+
+/* ---------- Bakım modu ayar sayfası ---------- */
+.erinay-bk-durum { border-width: 2px; }
+.erinay-bk-durum.is-acik { border-color: #d63638; background: #fcf0f1; }
+.erinay-bk-anahtar { display: flex; gap: 14px; align-items: center; cursor: pointer; }
+.erinay-bk-anahtar input { position: absolute; opacity: 0; }
+.erinay-bk-anahtar strong { display: block; font-size: 16px; }
+.erinay-bk-anahtar-gorsel { flex: none; position: relative; width: 52px; height: 30px; border-radius: 15px; background: #c3c4c7; transition: background 0.15s; }
+.erinay-bk-anahtar-gorsel::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+.erinay-bk-anahtar input:checked + .erinay-bk-anahtar-gorsel { background: #d63638; }
+.erinay-bk-anahtar input:checked + .erinay-bk-anahtar-gorsel::after { left: 26px; }
+.erinay-bk-anahtar input:focus-visible + .erinay-bk-anahtar-gorsel { outline: 2px solid #2271b1; outline-offset: 2px; }
+.erinay-bk-iki { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.erinay-bk-iki p { margin: 0 0 12px; }
+.erinay-bk-iki input { width: 100%; }
+.mini-bk-sade { background: #fafafa; }
+.mini-bk-sade i { left: 0; right: 0; top: 0; height: 5%; background: #111; }
+.mini-bk-sade b { left: 30%; right: 30%; top: 34%; height: 12%; background: #111; border-radius: 2px; }
+.mini-bk-sade em { left: 32%; right: 32%; top: 58%; height: 14%; background: #fff; border: 1px solid #ddd; border-radius: 3px; }
+.mini-bk-gorsel { background: linear-gradient(160deg, #2b2350, #c76b7a 75%, #f0a98a); }
+.mini-bk-gorsel b { left: 26%; right: 26%; top: 36%; height: 12%; background: #fff; border-radius: 2px; }
+.mini-bk-gorsel em { left: 30%; right: 30%; top: 58%; height: 14%; background: rgba(255, 255, 255, 0.3); border-radius: 3px; }
+.mini-bk-bolunmus { background: #fff; }
+.mini-bk-bolunmus i { left: 0; top: 0; bottom: 0; width: 42%; background: #0e7c66; }
+.mini-bk-bolunmus b { left: 50%; right: 14%; top: 34%; height: 12%; background: #111; border-radius: 2px; }
+.mini-bk-bolunmus em { left: 50%; right: 30%; top: 56%; height: 8%; background: #ccc; border-radius: 2px; }
+/* WhatsApp butonu: mini şablonlar */
+.mini-eri-kart { background: #fafafa; }
+.mini-eri-kart i { right: 8%; bottom: 36%; width: 52%; height: 50%; background: #fff; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); border-top: 9px solid #128c4b; }
+.mini-eri-kart b { right: 8%; bottom: 8%; width: 18px; height: 18px; border-radius: 50%; background: #25d366; }
+.mini-eri-kart em { right: 26%; bottom: 52%; width: 26%; height: 9%; background: #efeae2; border-radius: 2px; }
+.mini-eri-hap { background: #fafafa; }
+.mini-eri-hap i { right: 8%; bottom: 12%; width: 46%; height: 20px; border-radius: 999px; background: #111; }
+.mini-eri-hap b { right: calc(8% + 46% - 22px); bottom: calc(12% + 3px); width: 14px; height: 14px; border-radius: 50%; background: #25d366; }
+.mini-eri-hap em { right: 8%; bottom: calc(12% + 28px); width: 14px; height: 14px; border-radius: 50%; background: #111; }
+.mini-eri-ekip { background: #fafafa; }
+.mini-eri-ekip i { right: 8%; bottom: 36%; width: 52%; height: 50%; background: #fff; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); border-top: 9px solid #128c4b; }
+.mini-eri-ekip b { right: 8%; bottom: 8%; width: 18px; height: 18px; border-radius: 50%; background: #25d366; }
+.mini-eri-ekip em { right: calc(8% + 6px); bottom: 44%; width: calc(52% - 12px); height: 22%; background: repeating-linear-gradient(#e8f8ee 0 5px, transparent 5px 9px); }
+
+/* WhatsApp butonu: ayar parçaları */
+.erinay-eri-ayar .description { display: block; margin-top: 4px; }
+.erinay-eri-ayar .erinay-ge-sablonlar + .erinay-ge-satir { margin-top: 18px; }
+.erinay-eri-ayar .erinay-ge-satir > label { display: inline-block; margin: 4px 16px 4px 0; }
+.erinay-eri-ayar select { max-width: 100%; }
+.erinay-eri-kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
+.erinay-eri-kisi input { width: 100%; }
+.erinay-eri-saatler { border-collapse: collapse; margin: 8px 0 16px; }
+.erinay-eri-saatler th { text-align: left; font-weight: 400; padding: 4px 16px 4px 0; white-space: nowrap; }
+.erinay-eri-saatler td { padding: 4px 0; }
+.erinay-eri-gizli summary { cursor: pointer; font-weight: 600; }
+.erinay-eri-gizli > div { max-height: 220px; overflow-y: auto; margin-top: 8px; padding: 8px 10px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+.erinay-eri-gizli label { display: block; margin: 3px 0; }
+.erinay-eri-sayilar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.erinay-eri-sayilar div { padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; }
+.erinay-eri-sayilar span, .erinay-eri-sayilar small { display: block; font-size: 12px; color: #646970; }
+.erinay-eri-sayilar b { display: block; font-size: 22px; line-height: 1.3; }
+
+/* KVKK çerez bandı */
+.mini-eck-serit, .mini-eck-kose { background: #fafafa; }
+.mini-eck-serit i { left: 0; right: 0; bottom: 0; height: 24%; background: #fff; border-top: 1px solid #dcdcde; }
+.mini-eck-serit b { right: 6%; bottom: 7%; width: 16%; height: 10%; background: #111; border-radius: 2px; }
+.mini-eck-serit em { left: 6%; bottom: 11%; width: 46%; height: 4%; background: #c3c4c7; border-radius: 2px; }
+.mini-eck-kose i { left: 7%; bottom: 9%; width: 44%; height: 50%; background: #fff; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+.mini-eck-kose b { left: 30%; bottom: 17%; width: 17%; height: 10%; background: #111; border-radius: 2px; }
+.mini-eck-kose em { left: 12%; bottom: 40%; width: 34%; height: 5%; background: #c3c4c7; border-radius: 2px; }
+.mini-eck-pencere { background: #5c5c66; }
+.mini-eck-pencere i { left: 28%; top: 16%; width: 44%; height: 68%; background: #fff; border-radius: 5px; }
+.mini-eck-pencere b { left: 52%; bottom: 24%; width: 16%; height: 10%; background: #111; border-radius: 2px; }
+.mini-eck-pencere em { left: 33%; top: 28%; width: 34%; height: 5%; background: #c3c4c7; border-radius: 2px; box-shadow: 0 8px 0 #e4e4e7, 0 16px 0 #e4e4e7; }
+.erinay-kc-kodlar { margin: 8px 0 0; border: 1px solid #dcdcde; border-radius: 6px; background: #fff; }
+.erinay-kc-kodlar li { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 12px; border-top: 1px solid #f0f0f1; }
+.erinay-kc-kodlar li:first-child { border-top: 0; }
+.erinay-kc-rozet { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f0f0f1; color: #50575e; white-space: nowrap; }
+.erinay-kc-rozet.iyi { background: #e7f5ee; color: #12805c; }
+.erinay-kc-rozet.uyari { background: #fcf3e1; color: #9a6200; }
+.erinay-kc-tablo td, .erinay-kc-tablo th { vertical-align: middle; }
+
+@media (max-width: 782px) {
+	.erinay-bk-iki { grid-template-columns: minmax(0, 1fr); }
+	.erinay-eri-kisi { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid #dcdcde; }
+}

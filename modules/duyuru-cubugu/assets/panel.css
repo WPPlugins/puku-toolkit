@@ -1,0 +1,13 @@
+/* Duyuru çubuğu ayar sayfası: şablon küçük resimleri. */
+.mini-pkd-sade, .mini-pkd-sayac, .mini-pkd-kayan { background: #fafafa; }
+.mini-pkd-sade i { left: 0; right: 0; top: 0; height: 22%; background: #a4161a; }
+.mini-pkd-sade b { left: 22%; top: 8%; width: 40%; height: 6%; background: rgba(255, 255, 255, .85); border-radius: 2px; }
+.mini-pkd-sade em { left: 66%; top: 8%; width: 12%; height: 6%; background: #fff; border-radius: 2px; }
+.mini-pkd-sayac i { left: 0; right: 0; top: 0; height: 26%; background: #140a0c; }
+.mini-pkd-sayac b { left: 10%; top: 8%; width: 14%; height: 10%; background: #ffc93c; border-radius: 2px; box-shadow: 34px 0 0 rgba(255, 255, 255, .25), 48px 0 0 rgba(255, 255, 255, .25), 62px 0 0 rgba(255, 255, 255, .25); }
+.mini-pkd-sayac em { right: 8%; top: 8%; width: 18%; height: 10%; background: #e5383b; border-radius: 6px; }
+.mini-pkd-kayan i { left: 0; right: 0; top: 0; height: 22%; background: #ffc93c; }
+.mini-pkd-kayan b { left: -6%; top: 8%; width: 60%; height: 6%; background: repeating-linear-gradient(90deg, #111 0 30%, transparent 30% 40%); border-radius: 2px; }
+.mini-pkd-kayan em { left: 58%; top: 8%; width: 46%; height: 6%; background: repeating-linear-gradient(90deg, #111 0 36%, transparent 36% 48%); border-radius: 2px; }
+.pkd-p-ana { margin: 0; }
+.pkd-p-ana .description { display: block; margin-top: 4px; }

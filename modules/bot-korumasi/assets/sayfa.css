@@ -1,0 +1,15 @@
+.erinay-bot-ayar .card{max-width:820px}
+.erinay-bot-durum{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;max-width:792px;margin:14px 0}
+.erinay-bot-durum .dashicons{margin-top:2px}
+.erinay-bot-durum.is-acik{background:#e6f4ea;color:#0b5132}
+.erinay-bot-durum.is-bekle{background:#fcf3e1;color:#6b4500}
+.erinay-bot-durum.is-yok{background:#f0f0f1;color:#3c434a}
+.erinay-bot-durum p{margin:0}
+.erinay-bot-sag label{display:block;margin:0 0 8px}
+.erinay-bot-sag .description{margin:2px 0 0 24px}
+.erinay-bot-sonuc{display:inline-block;margin-left:8px}
+.erinay-bot-sonuc.is-hata{color:#b32d2e}
+.erinay-bot-sonuc.is-tamam{color:#12805c;font-weight:600}
+#erinay-bot-deneme{margin:10px 0;max-width:320px}
+.erinay-bot-ayar .erinay-bot-sayi{display:flex;gap:24px;margin:8px 0 0}
+.erinay-bot-ayar .erinay-bot-sayi b{display:block;font-size:22px}

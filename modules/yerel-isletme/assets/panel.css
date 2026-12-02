@@ -1,0 +1,24 @@
+/* Yerel işletme ayar sayfası */
+.ey-dortlu { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); gap: 0 14px; justify-content: start; }
+.ey-dortlu input[type="text"] { width: 100%; max-width: 180px; }
+@media (max-width: 782px) { .ey-dortlu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ey-saatler { border-collapse: collapse; margin: 6px 0 4px; }
+.ey-saatler th { text-align: left; font-weight: 600; padding: 4px 14px 4px 0; width: 90px; }
+.ey-saatler td { padding: 4px 8px 4px 0; }
+.ey-saatler tr[data-durum="kapali"] .ey-aralik, .ey-saatler tr[data-durum="24"] .ey-aralik { visibility: hidden; }
+.ey-saatler.ey-pasif { opacity: .5; }
+
+.ey-yan { padding-bottom: 6px; }
+.ey-kontrol { margin: 10px 0 14px; padding: 0; list-style: none; }
+.ey-kontrol li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #f0f0f1; margin: 0; }
+.ey-kontrol li:last-child { border-bottom: 0; }
+.ey-kontrol .dashicons { flex-shrink: 0; margin-top: 1px; }
+.ey-kontrol .tamam .dashicons { color: #00a32a; }
+.ey-kontrol .eksik .dashicons { color: #d63638; }
+.ey-kontrol .oneri .dashicons { color: #8c8f94; }
+.ey-kontrol em { font-style: normal; font-size: 12px; color: #646970; }
+.ey-kontrol .eksik em { color: #d63638; }
+.ey-kontrol small { display: block; color: #646970; margin-top: 2px; }
+.ey-json summary { cursor: pointer; color: #2271b1; margin: 4px 0 8px; }
+.ey-json pre { max-height: 360px; overflow: auto; margin: 0 0 12px; padding: 10px 12px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; font-size: 11.5px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }

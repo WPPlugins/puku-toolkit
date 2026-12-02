@@ -1,0 +1,68 @@
+/* Erinay Kod Ekleme (ekd- öneki) */
+.ekd{max-width:960px}
+.ekd-cerez{display:flex;gap:8px;align-items:flex-start;background:#fcf9e8;border:1px solid #f0c33c;border-radius:10px;padding:10px 12px;font-size:13px;color:#614a00;margin:12px 0 0}
+.ekd-cerez.acik{background:#edfaef;border-color:#68de7c;color:#1a4d26}
+.ekd-cerez .dashicons{flex:none;margin-top:1px}
+.ekd-aktar form{margin:0}
+.ekd-baslik{font-size:15px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.ekd-sayi{font-size:12px;font-weight:600;background:#f0f0f1;border-radius:999px;padding:1px 8px;color:#50575e}
+
+.ekd-sablonlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.ekd-sablon{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border:1px solid #dcdcde;border-radius:12px;background:#fff;cursor:pointer;font:inherit;font-size:13px;color:#1d2327;transition:border-color .15s,box-shadow .15s}
+.ekd-sablon .dashicons{font-size:24px;width:24px;height:24px;color:#2271b1}
+.ekd-sablon:hover{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+.ekd-sablon:focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+.ekd-sablon:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;border-color:#dcdcde}
+
+.ekd-bos{background:#fff;border:1px dashed #c3c4c7;border-radius:12px;padding:28px;text-align:center;color:#50575e}
+.ekd-bos .dashicons{font-size:32px;width:32px;height:32px;color:#8c8f94}
+.ekd-liste{background:#fff;border:1px solid #dcdcde;border-radius:12px;overflow:hidden}
+.ekd-satir{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #f0f0f1}
+.ekd-satir:first-child{border-top:0}
+.ekd-satir.secili{background:#f0f6fc}
+.ekd-satir.kapali .ekd-satir-yazi{opacity:.6}
+.ekd-satir form{margin:0}
+.ekd-satir-yazi{flex:1;min-width:0}
+.ekd-satir-yazi strong{display:block;font-size:14px}
+.ekd-satir-yazi span{display:block;color:#646970;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ekd-satir-yazi code{display:inline-block;margin-top:3px;font-size:11.5px}
+
+.ekd-anahtar{width:36px;height:20px;border-radius:999px;border:0;background:#c3c4c7;position:relative;cursor:pointer;padding:0;flex:none;transition:background .15s}
+.ekd-anahtar span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.ekd-anahtar[aria-checked="true"]{background:#2271b1}
+.ekd-anahtar[aria-checked="true"] span{transform:translateX(16px)}
+.ekd-anahtar:focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+
+.ekd-kat{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ekd-kat-zorunlu{background:#edfaef;color:#1a4d26}
+.ekd-kat-analiz{background:#e6f1fb;color:#0c447c}
+.ekd-kat-reklam{background:#fcf0e3;color:#7a3e00}
+.ekd-kat-islevsel{background:#f3eefc;color:#4a2a8a}
+
+/* Pencere */
+.ekd-pencere{width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 64px);padding:0;border:0;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ekd-pencere::backdrop{background:rgba(0,0,0,.45)}
+.ekd-form{display:flex;flex-direction:column;max-height:calc(100vh - 64px)}
+.ekd-pencere-ust{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #f0f0f1}
+.ekd-pencere-ust h2{margin:0;font-size:16px}
+.ekd-kapat{background:none;border:0;cursor:pointer;color:#50575e;padding:4px;border-radius:6px}
+.ekd-kapat:hover{background:#f0f0f1}
+.ekd-pencere-ic{padding:16px 18px;overflow:auto}
+.ekd-pencere-alt{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #f0f0f1;background:#f6f7f7}
+.ekd-alan{margin:0 0 14px;border:0;padding:0;min-width:0}
+.ekd-alan > label:first-child,.ekd-alan legend{display:block;font-weight:600;font-size:13px;margin:0 0 4px;padding:0}
+.ekd-alan input.regular-text,.ekd-alan select,.ekd-alan textarea{width:100%;max-width:100%}
+.ekd-alan .description{display:block;margin-top:4px}
+.ekd-alan fieldset label,fieldset.ekd-alan > label{display:inline-flex;align-items:center;gap:4px;margin:0 14px 6px 0}
+.ekd-kutular{display:flex;flex-direction:column;gap:8px;justify-content:flex-end;padding-top:20px}
+.ekd-kutular .ekd-ipucu{display:block;margin:2px 0 0 24px;color:#646970;font-size:12px;line-height:1.4}
+.ekd-iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ekd-pencere .CodeMirror{height:220px;border:1px solid #dcdcde;border-radius:6px}
+[data-bolum][hidden]{display:none}
+
+@media (max-width:600px){
+	.ekd-iki{grid-template-columns:minmax(0,1fr)}
+	.ekd-kutular{padding-top:0}
+	.ekd-satir{flex-wrap:wrap}
+	.ekd-satir-yazi{flex-basis:calc(100% - 60px)}
+}
